@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="LUMIERE - Where light meets luxury. Handcrafted fine jewellery for life's precious moments." />
+    <title>LUMIERE | Fine Jewellery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- NAV -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <span class="logo-text">LUMIERE</span>
+            <span class="logo-sub">FINE JEWELLERY</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#about">Maison</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Stories</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="nav-icon-btn" id="searchBtn" aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+            </button>
+            <button class="nav-icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Search -->
+    <div class="search-overlay" id="searchOverlay">
+        <button class="search-close" id="searchClose" aria-label="Close">&#10005;</button>
+        <div class="search-wrap">
+            <p class="search-label">What are you looking for?</p>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search rings, necklaces, bracelets..."
+                autocomplete="off" />
+            <div class="search-tags">
+                <span class="stag" data-filter="rings">Rings</span>
+                <span class="stag" data-filter="necklaces">Necklaces</span>
+                <span class="stag" data-filter="bracelets">Bracelets</span>
+                <span class="stag" data-filter="earrings">Earrings</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-head">
+            <h3>Your Selection</h3>
+            <button id="cartClose" aria-label="Close cart">&#10005;</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty">
+                <div class="empty-icon">&#9671;</div>
+                <p>Your cart is empty</p>
+                <span>Discover our collections</span>
+            </div>
+        </div>
+        <div class="cart-foot" id="cartFoot" style="display:none;">
+            <div class="cart-total"><span>Total</span><span id="cartTotal">&#8377;0</span></div>
+            <button class="btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <svg class="h-diamond rot-cw" viewBox="0 0 200 200">
+                <polygon points="100,10 190,80 100,190 10,80" fill="none" stroke="rgba(212,175,55,0.22)"
+                    stroke-width="0.8" />
+                <polygon points="100,30 170,88 100,170 30,88" fill="none" stroke="rgba(212,175,55,0.12)"
+                    stroke-width="0.5" />
+                <polygon points="100,55 145,95 100,145 55,95" fill="none" stroke="rgba(212,175,55,0.28)"
+                    stroke-width="0.6" />
+            </svg>
+            <svg class="h-diamond rot-ccw h-diamond-lg" viewBox="0 0 200 200">
+                <polygon points="100,10 190,80 100,190 10,80" fill="none" stroke="rgba(212,175,55,0.07)"
+                    stroke-width="0.5" />
+            </svg>
+            <div class="hero-glow"></div>
+        </div>
+        <div class="hero-content" id="heroContent">
+            <p class="hero-pre reveal-up">&#8212; Maison de Joaillerie &#8212;</p>
+            <h1 class="hero-title reveal-up">
+                <span class="hline">Where Light</span>
+                <span class="hline italic">Becomes</span>
+                <span class="hline">Eternal</span>
+            </h1>
+            <p class="hero-sub reveal-up">Handcrafted fine jewellery for life&#8217;s most luminous moments.</p>
+            <div class="hero-cta reveal-up">
+                <a href="#collections" class="btn-primary">Explore Collections</a>
+                <a href="#about" class="btn-ghost">Our Story</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip">
+        <div class="marquee-track">
+            <span>DIAMONDS</span><span class="msep">&#10022;</span>
+            <span>18K GOLD</span><span class="msep">&#10022;</span>
+            <span>ROSE GOLD</span><span class="msep">&#10022;</span>
+            <span>PLATINUM</span><span class="msep">&#10022;</span>
+            <span>SAPPHIRES</span><span class="msep">&#10022;</span>
+            <span>EMERALDS</span><span class="msep">&#10022;</span>
+            <span>RUBIES</span><span class="msep">&#10022;</span>
+            <span>PEARLS</span><span class="msep">&#10022;</span>
+            <span>DIAMONDS</span><span class="msep">&#10022;</span>
+            <span>18K GOLD</span><span class="msep">&#10022;</span>
+            <span>ROSE GOLD</span><span class="msep">&#10022;</span>
+            <span>PLATINUM</span><span class="msep">&#10022;</span>
+            <span>SAPPHIRES</span><span class="msep">&#10022;</span>
+            <span>EMERALDS</span><span class="msep">&#10022;</span>
+            <span>RUBIES</span><span class="msep">&#10022;</span>
+            <span>PEARLS</span><span class="msep">&#10022;</span>
+        </div>
+    </div>
+
+    <!-- COLLECTIONS -->
+    <section class="section bg-dark" id="collections">
+        <div class="container">
+            <div class="sec-head">
+                <p class="tag reveal-up">&#8212; Curated for You &#8212;</p>
+                <h2 class="sec-title reveal-up">The Collections</h2>
+                <p class="sec-desc reveal-up">Each piece tells a story written in light and precious metal.</p>
+            </div>
+            <div class="filter-tabs reveal-up" id="filterTabs">
+                <button class="ftab active" data-filter="all">All</button>
+                <button class="ftab" data-filter="rings">Rings</button>
+                <button class="ftab" data-filter="necklaces">Necklaces</button>
+                <button class="ftab" data-filter="bracelets">Bracelets</button>
+                <button class="ftab" data-filter="earrings">Earrings</button>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="featured-banner">
+        <div class="feat-inner">
+            <div class="feat-text">
+                <p class="tag light">&#8212; Signature Piece &#8212;</p>
+                <h2 class="feat-title">The <em>Eclat</em> Ring</h2>
+                <p class="feat-desc">A 2.5ct brilliant-cut diamond set in hand-finished 18k white gold. The crown jewel
+                    of our atelier &#8212; designed for moments that deserve nothing less than perfection.</p>
+                <div class="feat-price-row">
+                    <span class="feat-price">&#8377;4,85,000</span>
+                    <button class="btn-primary" id="eclatBtn">Add to Cart</button>
+                </div>
+            </div>
+            <div class="feat-visual">
+                <svg viewBox="0 0 320 320" class="ring-svg">
+                    <defs>
+                        <radialGradient id="rg" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#f5e6c0" />
+                            <stop offset="40%" stop-color="#d4af37" />
+                            <stop offset="100%" stop-color="#8b6914" />
+                        </radialGradient>
+                        <radialGradient id="dg" cx="30%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="30%" stop-color="#e8f4ff" />
+                            <stop offset="60%" stop-color="#a8d0f0" />
+                            <stop offset="100%" stop-color="#5090c0" />
+                        </radialGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="b" />
+                            <feMerge>
+                                <feMergeNode in="b" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <ellipse cx="160" cy="230" rx="100" ry="30" fill="none" stroke="url(#rg)" stroke-width="18"
+                        opacity="0.9" />
+                    <ellipse cx="160" cy="230" rx="100" ry="30" fill="none" stroke="#f5e6c0" stroke-width="4"
+                        opacity="0.35" />
+                    <path d="M60 230 Q60 120 160 90 Q260 120 260 230" fill="none" stroke="url(#rg)" stroke-width="18" />
+                    <path d="M60 230 Q60 120 160 90 Q260 120 260 230" fill="none" stroke="#f5e6c0" stroke-width="4"
+                        opacity="0.35" />
+                    <polygon points="160,30 210,90 160,110 110,90" fill="url(#dg)" filter="url(#glow)" />
+                    <polygon points="160,30 210,90 160,110 110,90" fill="none" stroke="white" stroke-width="1"
+                        opacity="0.7" />
+                    <line x1="160" y1="30" x2="160" y2="110" stroke="rgba(255,255,255,0.25)" stroke-width="0.5" />
+                    <line x1="110" y1="90" x2="210" y2="90" stroke="rgba(255,255,255,0.25)" stroke-width="0.5" />
+                    <text x="80" y="60" font-size="18" fill="#d4af37" opacity="0.9" filter="url(#glow)">&#10022;</text>
+                    <text x="232" y="42" font-size="12" fill="#d4af37" opacity="0.7" filter="url(#glow)">&#10022;</text>
+                    <text x="52" y="170" font-size="14" fill="#d4af37" opacity="0.8" filter="url(#glow)">&#10022;</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section bg-black" id="about">
+        <div class="container about-grid">
+            <div class="about-visual reveal-left">
+                <div class="about-wrap">
+                    <svg viewBox="0 0 400 500" class="about-svg">
+                        <defs>
+                            <linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f5e6c0" />
+                                <stop offset="50%" stop-color="#d4af37" />
+                                <stop offset="100%" stop-color="#8b6914" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="20" y="20" width="360" height="460" fill="none" stroke="url(#gg)" stroke-width="1"
+                            opacity="0.5" />
+                        <rect x="30" y="30" width="340" height="440" fill="none" stroke="url(#gg)" stroke-width="0.5"
+                            opacity="0.3" />
+                        <circle cx="200" cy="100" r="38" fill="rgba(212,175,55,0.06)" stroke="#d4af37"
+                            stroke-width="1.5" opacity="0.6" />
+                        <ellipse cx="200" cy="170" rx="70" ry="88" fill="rgba(212,175,55,0.03)" stroke="#d4af37"
+                            stroke-width="1" opacity="0.45" />
+                        <path d="M130 285 Q200 248 270 285" fill="none" stroke="#d4af37" stroke-width="2"
+                            opacity="0.55" />
+                        <rect x="152" y="312" width="98" height="68" fill="none" stroke="#d4af37" stroke-width="1"
+                            opacity="0.38" />
+                        <polygon points="200,342 224,370 200,390 176,370" fill="rgba(212,175,55,0.14)" stroke="#d4af37"
+                            stroke-width="1.2" />
+                        <polygon points="130,202 144,220 130,236 116,220" fill="rgba(100,149,237,0.22)" stroke="#6495ed"
+                            stroke-width="1" />
+                        <polygon points="270,210 284,228 270,244 256,228" fill="rgba(255,105,180,0.22)" stroke="#ff69b4"
+                            stroke-width="1" />
+                        <path d="M20 20 L60 20 M20 20 L20 60" stroke="#d4af37" stroke-width="2" opacity="0.9" />
+                        <path d="M380 20 L340 20 M380 20 L380 60" stroke="#d4af37" stroke-width="2" opacity="0.9" />
+                        <path d="M20 480 L60 480 M20 480 L20 440" stroke="#d4af37" stroke-width="2" opacity="0.9" />
+                        <path d="M380 480 L340 480 M380 480 L380 440" stroke="#d4af37" stroke-width="2" opacity="0.9" />
+                        <text x="200" y="476" text-anchor="middle" font-size="12" fill="#d4af37" opacity="0.75"
+                            font-style="italic">Est. 2001 · Paris</text>
+                    </svg>
+                    <div class="about-badge">
+                        <span class="badge-n">23</span>
+                        <span class="badge-t">Years of<br />Excellence</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-text reveal-right">
+                <p class="tag">&#8212; Our Maison &#8212;</p>
+                <h2 class="sec-title">Crafted with<br /><em>Soul &amp; Precision</em></h2>
+                <p class="about-p">Founded in Paris in 2001, LUMIERE was born from a singular obsession &#8212; to
+                    capture the moment light dances through a perfectly cut stone. Every piece in our atelier is
+                    handcrafted by master jewellers with decades of experience.</p>
+                <p class="about-p">We source only ethically mined, conflict-free gemstones. Our diamonds are
+                    GIA-certified, and every metal alloy is responsibly refined. Because beauty should never come at a
+                    hidden cost.</p>
+                <div class="stats-row">
+                    <div class="stat"><span class="stat-n" data-count="12000">0</span><span class="stat-s">+</span>
+                        <p>Pieces Crafted</p>
+                    </div>
+                    <div class="stat"><span class="stat-n" data-count="47">0</span>
+                        <p>Countries</p>
+                    </div>
+                    <div class="stat"><span class="stat-n" data-count="98">0</span><span class="stat-s">%</span>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+                <a href="#contact" class="btn-primary">Meet the Artisans</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section bg-dark2">
+        <div class="container">
+            <div class="sec-head">
+                <p class="tag reveal-up">&#8212; Our Promise &#8212;</p>
+                <h2 class="sec-title reveal-up">The LUMIERE Difference</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal-up">
+                    <div class="why-icon"><svg viewBox="0 0 60 60">
+                            <polygon points="30,5 55,22 45,52 15,52 5,22" fill="none" stroke="#d4af37"
+                                stroke-width="1.5" />
+                            <circle cx="30" cy="30" r="10" fill="rgba(212,175,55,0.13)" stroke="#d4af37"
+                                stroke-width="1" />
+                        </svg></div>
+                    <h3>Ethically Sourced</h3>
+                    <p>Every gemstone is traceable to conflict-free mines. We partner with certified suppliers who share
+                        our values.</p>
+                </div>
+                <div class="why-card reveal-up">
+                    <div class="why-icon"><svg viewBox="0 0 60 60">
+                            <circle cx="30" cy="30" r="22" fill="none" stroke="#d4af37" stroke-width="1.5" />
+                            <path d="M20 30 L27 37 L40 24" stroke="#d4af37" stroke-width="2" fill="none"
+                                stroke-linecap="round" />
+                        </svg></div>
+                    <h3>GIA Certified</h3>
+                    <p>All diamonds above 0.30ct come with a GIA grading report &#8212; your guarantee of authenticity
+                        and quality.</p>
+                </div>
+                <div class="why-card reveal-up">
+                    <div class="why-icon"><svg viewBox="0 0 60 60">
+                            <path d="M30 5 L35 20 L50 20 L38 30 L43 45 L30 36 L17 45 L22 30 L10 20 L25 20 Z"
+                                fill="rgba(212,175,55,0.13)" stroke="#d4af37" stroke-width="1.5" />
+                        </svg></div>
+                    <h3>Lifetime Warranty</h3>
+                    <p>Our craftsmanship is built to last generations. Every LUMIERE piece carries a lifetime structural
+                        warranty.</p>
+                </div>
+                <div class="why-card reveal-up">
+                    <div class="why-icon"><svg viewBox="0 0 60 60">
+                            <rect x="10" y="20" width="40" height="30" rx="4" fill="none" stroke="#d4af37"
+                                stroke-width="1.5" />
+                            <path d="M20 20 L20 15 Q20 10 30 10 Q40 10 40 15 L40 20" fill="none" stroke="#d4af37"
+                                stroke-width="1.5" />
+                        </svg></div>
+                    <h3>Bespoke Service</h3>
+                    <p>Work one-on-one with our designers to create a piece that speaks to your unique love story.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section bg-black" id="gallery">
+        <div class="container">
+            <div class="sec-head">
+                <p class="tag reveal-up">&#8212; Lookbook &#8212;</p>
+                <h2 class="sec-title reveal-up">Worn with Grace</h2>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lb-close" id="lbClose" aria-label="Close lightbox">&#10005;</button>
+        <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+        <button class="lb-nav lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+        <div class="lb-inner" id="lbInner"></div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <section class="section bg-dark" id="testimonials" style="overflow:hidden;">
+        <div class="container">
+            <div class="sec-head">
+                <p class="tag reveal-up">&#8212; Client Stories &#8212;</p>
+                <h2 class="sec-title reveal-up">Words of Love</h2>
+            </div>
+            <div class="t-slider">
+                <div class="t-track" id="tTrack">
+                    <div class="t-card">
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="t-text">"My engagement ring from LUMIERE is everything I ever dreamed of. The
+                            craftsmanship is exquisite — the diamond sparkles with an otherworldly fire. Our jeweller
+                            truly listened to our story."</p>
+                        <div class="t-author">
+                            <div class="t-avatar" data-init="A"></div>
+                            <div><strong>Ananya Sharma</strong><span>Mumbai &#183; Eclat Ring</span></div>
+                        </div>
+                    </div>
+                    <div class="t-card">
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="t-text">"I gifted my wife the Lumina Necklace for our anniversary. She cried when she
+                            opened the box. LUMIERE doesn&#8217;t just sell jewellery &#8212; they create memories worth
+                            every rupee."</p>
+                        <div class="t-author">
+                            <div class="t-avatar" data-init="R"></div>
+                            <div><strong>Rohan Mehra</strong><span>Delhi &#183; Lumina Necklace</span></div>
+                        </div>
+                    </div>
+                    <div class="t-card">
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="t-text">"The bespoke service was truly incredible. I had a vintage family stone and
+                            they crafted the most beautiful ring around it. The whole team went above and beyond. A true
+                            maison de luxe."</p>
+                        <div class="t-author">
+                            <div class="t-avatar" data-init="P"></div>
+                            <div><strong>Priya Venkatesh</strong><span>Bangalore &#183; Bespoke Commission</span></div>
+                        </div>
+                    </div>
+                    <div class="t-card">
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="t-text">"Flawless packaging, lightning-fast delivery, and the piece itself was beyond
+                            my imagination. The Celeste Earrings are my most prized possession. I&#8217;ve already
+                            ordered another!"</p>
+                        <div class="t-author">
+                            <div class="t-avatar" data-init="S"></div>
+                            <div><strong>Siona Das</strong><span>Kolkata &#183; Celeste Earrings</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="t-controls">
+                    <button class="t-btn" id="tPrev" aria-label="Previous">&#8249;</button>
+                    <div class="t-dots" id="tDots"></div>
+                    <button class="t-btn" id="tNext" aria-label="Next">&#8250;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter" id="contact">
+        <div class="nl-inner">
+            <div class="nl-deco">&#10022;</div>
+            <p class="tag light reveal-up">&#8212; Join the Inner Circle &#8212;</p>
+            <h2 class="nl-title reveal-up">First to Know,<br />First to Own</h2>
+            <p class="nl-desc reveal-up">Subscribe for exclusive launches, private events, and curated stories from our
+                atelier.</p>
+            <form class="nl-form reveal-up" id="nlForm" novalidate>
+                <input type="email" id="emailInput" placeholder="Your email address" autocomplete="off" />
+                <button type="submit" class="btn-primary">Subscribe</button>
+            </form>
+            <p class="nl-note reveal-up">We respect your privacy. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">LUMIERE</div>
+                <p class="footer-tagline">Where light becomes eternal.</p>
+                <div class="social-links">
+                    <a href="#" class="soc" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="5" />
+                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                        </svg>
+                    </a>
+                    <a href="#" class="soc" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="soc" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path
+                                d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+                            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor"
+                                stroke="none" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="#collections">Rings</a></li>
+                    <li><a href="#collections">Necklaces</a></li>
+                    <li><a href="#collections">Bracelets</a></li>
+                    <li><a href="#collections">Earrings</a></li>
+                    <li><a href="#collections">Bespoke</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Maison</h4>
+                <ul>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#about">Craftsmanship</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Book Appointment</a></li>
+                    <li><a href="#">Ring Sizing Guide</a></li>
+                    <li><a href="#">Care Instructions</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LUMIERE Fine Jewellery. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <button class="back-top" id="backTop" aria-label="Back to top">&#8593;</button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
